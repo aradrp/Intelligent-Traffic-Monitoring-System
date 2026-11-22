@@ -1,0 +1,10 @@
+.venv
+.git
+runtime
+datasets
+weights
+**/__pycache__
+**/node_modules
+**/dist
+.env
+examples

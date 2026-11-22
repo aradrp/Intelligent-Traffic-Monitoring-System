@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "TrafficScope: Intelligent Traffic Monitoring System"
+message: "Please cite this software and credit the original dataset and method authors."
+type: software
+authors:
+  - name: "TrafficScope project contributors"
+version: 1.0.0
+license: AGPL-3.0-only
+keywords:
+  - computer vision
+  - traffic analytics
+  - low-light image enhancement
+  - multi-object tracking

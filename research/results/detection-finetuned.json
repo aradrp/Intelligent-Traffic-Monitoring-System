@@ -1,0 +1,669 @@
+{
+  "kind": "detection",
+  "name": "BDD100K-pilot fine-tuned YOLO11n",
+  "dataset_sha256": "b071789d74aee15cfb10fc3b1bc26a79e0d2713f6ebc316f48ab30d08496175e",
+  "dataset_counts": {
+    "train": {
+      "daytime": {
+        "images": 350,
+        "boxes": {
+          "car": 4040,
+          "truck": 216,
+          "bus": 71,
+          "motorcycle": 22
+        },
+        "crowd_boxes": 0
+      },
+      "night": {
+        "images": 350,
+        "boxes": {
+          "car": 3149,
+          "truck": 68,
+          "bus": 27,
+          "motorcycle": 6
+        },
+        "crowd_boxes": 0
+      }
+    },
+    "val": {
+      "daytime": {
+        "images": 100,
+        "boxes": {
+          "car": 1168,
+          "truck": 48,
+          "motorcycle": 9,
+          "bus": 17
+        },
+        "crowd_boxes": 0
+      },
+      "night": {
+        "images": 100,
+        "boxes": {
+          "car": 909,
+          "truck": 21,
+          "bus": 9,
+          "motorcycle": 1
+        },
+        "crowd_boxes": 0
+      }
+    },
+    "test": {
+      "daytime": {
+        "images": 250,
+        "boxes": {
+          "car": 2884,
+          "truck": 142,
+          "bus": 57,
+          "motorcycle": 24
+        },
+        "crowd_boxes": 0
+      },
+      "night": {
+        "images": 250,
+        "boxes": {
+          "car": 2339,
+          "truck": 58,
+          "bus": 13,
+          "motorcycle": 7
+        },
+        "crowd_boxes": 0
+      }
+    }
+  },
+  "weights_sha256": "13d4ec8aa452a88eedcff3b866638ebf8e3297b11280a7376dbd71069be1c49d",
+  "metadata": {
+    "device": "0",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.7.1+cu128",
+    "half": false,
+    "classes": [
+      "car",
+      "bus",
+      "truck",
+      "motorcycle"
+    ],
+    "ultralytics": "8.3.230",
+    "opencv": "4.11.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "settings": {
+    "device": "auto",
+    "name": "BDD100K-pilot fine-tuned YOLO11n",
+    "methods": [
+      "raw",
+      "equalize",
+      "clahe",
+      "gamma"
+    ],
+    "imgsz": 640,
+    "confidence": 0.25,
+    "ap_floor": 0.001,
+    "gamma": 0.6,
+    "clip_limit": 2,
+    "bootstrap": 2000,
+    "seed": 42,
+    "batch": 1,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "coco_max_det": 100
+  },
+  "labels": [
+    "car",
+    "bus",
+    "truck",
+    "motorcycle",
+    "background"
+  ],
+  "memory": {
+    "raw": {
+      "output_buffer_bytes": 0,
+      "retained_rss_delta_bytes": 0
+    },
+    "equalize": {
+      "output_buffer_bytes": 2764800,
+      "retained_rss_delta_bytes": 2768896
+    },
+    "clahe": {
+      "output_buffer_bytes": 2764800,
+      "retained_rss_delta_bytes": 2768896
+    },
+    "gamma": {
+      "output_buffer_bytes": 2764800,
+      "retained_rss_delta_bytes": 2768896
+    }
+  },
+  "results": {
+    "night": {
+      "raw": {
+        "map50": 0.20001447200775146,
+        "map5095": 0.11543546617031097,
+        "ap_by_class": {
+          "car": 0.3045813739299774,
+          "bus": 0.07020106166601181,
+          "truck": 0.08695942163467407,
+          "motorcycle": 0.0
+        },
+        "class_support": {
+          "car": 2339,
+          "bus": 13,
+          "truck": 58,
+          "motorcycle": 7
+        },
+        "precision": 0.5981844242713807,
+        "recall": 0.5179975175837815,
+        "f1": 0.555210643015521,
+        "enhance_ms": 0.00200720001157606,
+        "infer_ms": 8.921456799987936,
+        "infer_p95_ms": 12.500604999831918,
+        "image_pipeline_fps": 89.0110579505557,
+        "image_pipeline_p95_ms": 15.225150000333088,
+        "confusion": [
+          [
+            1243,
+            0,
+            1,
+            0,
+            1095
+          ],
+          [
+            2,
+            1,
+            2,
+            0,
+            8
+          ],
+          [
+            8,
+            4,
+            4,
+            0,
+            42
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            811,
+            7,
+            7,
+            0,
+            0
+          ]
+        ],
+        "images": 250,
+        "paired_f1_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "equalize": {
+        "map50": 0.17867766320705414,
+        "map5095": 0.10447729378938675,
+        "ap_by_class": {
+          "car": 0.23333905637264252,
+          "bus": 0.12417950481176376,
+          "truck": 0.06039061397314072,
+          "motorcycle": 0.0
+        },
+        "class_support": {
+          "car": 2339,
+          "bus": 13,
+          "truck": 58,
+          "motorcycle": 7
+        },
+        "precision": 0.5929936305732484,
+        "recall": 0.38518824989656597,
+        "f1": 0.46701780787559566,
+        "enhance_ms": 2.6022999999768217,
+        "infer_ms": 8.912519600053201,
+        "infer_p95_ms": 12.039364999918687,
+        "image_pipeline_fps": 72.32794462164009,
+        "image_pipeline_p95_ms": 17.738209999697574,
+        "confusion": [
+          [
+            925,
+            0,
+            2,
+            0,
+            1412
+          ],
+          [
+            3,
+            0,
+            2,
+            0,
+            8
+          ],
+          [
+            10,
+            0,
+            3,
+            0,
+            45
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            613,
+            3,
+            6,
+            0,
+            0
+          ]
+        ],
+        "images": 250,
+        "paired_f1_delta_ci95": [
+          -0.10953235736012014,
+          -0.06797035114091711
+        ]
+      },
+      "clahe": {
+        "map50": 0.19950605928897858,
+        "map5095": 0.11632522940635681,
+        "ap_by_class": {
+          "car": 0.29708805680274963,
+          "bus": 0.07698345929384232,
+          "truck": 0.0912293940782547,
+          "motorcycle": 0.0
+        },
+        "class_support": {
+          "car": 2339,
+          "bus": 13,
+          "truck": 58,
+          "motorcycle": 7
+        },
+        "precision": 0.5681407942238267,
+        "recall": 0.5208936698386429,
+        "f1": 0.543492337578243,
+        "enhance_ms": 4.152206799986743,
+        "infer_ms": 9.178713599983894,
+        "infer_p95_ms": 13.08189499995933,
+        "image_pipeline_fps": 63.93037991868214,
+        "image_pipeline_p95_ms": 20.9142449997671,
+        "confusion": [
+          [
+            1250,
+            0,
+            1,
+            0,
+            1088
+          ],
+          [
+            3,
+            0,
+            2,
+            0,
+            8
+          ],
+          [
+            10,
+            0,
+            5,
+            0,
+            43
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            928,
+            9,
+            6,
+            0,
+            0
+          ]
+        ],
+        "images": 250,
+        "paired_f1_delta_ci95": [
+          -0.024991989894636735,
+          0.0010854772222377734
+        ]
+      },
+      "gamma": {
+        "map50": 0.21267859637737274,
+        "map5095": 0.12798097729682922,
+        "ap_by_class": {
+          "car": 0.29866284132003784,
+          "bus": 0.11212921142578125,
+          "truck": 0.10113182663917542,
+          "motorcycle": 0.0
+        },
+        "class_support": {
+          "car": 2339,
+          "bus": 13,
+          "truck": 58,
+          "motorcycle": 7
+        },
+        "precision": 0.5909305621162022,
+        "recall": 0.5175837815473727,
+        "f1": 0.5518306131451257,
+        "enhance_ms": 2.2389755999938643,
+        "infer_ms": 9.128200000031939,
+        "infer_p95_ms": 13.91897500034247,
+        "image_pipeline_fps": 73.10865639523675,
+        "image_pipeline_p95_ms": 19.51811500075564,
+        "confusion": [
+          [
+            1243,
+            0,
+            2,
+            0,
+            1094
+          ],
+          [
+            2,
+            1,
+            2,
+            0,
+            8
+          ],
+          [
+            11,
+            1,
+            5,
+            0,
+            41
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            835,
+            7,
+            5,
+            0,
+            0
+          ]
+        ],
+        "images": 250,
+        "paired_f1_delta_ci95": [
+          -0.012237902959243369,
+          0.0058274868542527395
+        ]
+      }
+    },
+    "daytime": {
+      "raw": {
+        "map50": 0.2329721599817276,
+        "map5095": 0.15108928084373474,
+        "ap_by_class": {
+          "car": 0.3473998010158539,
+          "bus": 0.22048504650592804,
+          "truck": 0.03647229075431824,
+          "motorcycle": 0.0
+        },
+        "class_support": {
+          "car": 2884,
+          "bus": 57,
+          "truck": 142,
+          "motorcycle": 24
+        },
+        "precision": 0.6680743243243243,
+        "recall": 0.5091728355326681,
+        "f1": 0.5778995433789954,
+        "enhance_ms": 0.0019307999937154818,
+        "infer_ms": 8.718817200020567,
+        "infer_p95_ms": 11.893414999758534,
+        "image_pipeline_fps": 89.36807015363205,
+        "image_pipeline_p95_ms": 14.953359999663006,
+        "confusion": [
+          [
+            1558,
+            2,
+            2,
+            0,
+            1322
+          ],
+          [
+            13,
+            7,
+            10,
+            0,
+            27
+          ],
+          [
+            41,
+            1,
+            6,
+            0,
+            94
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            20
+          ],
+          [
+            671,
+            20,
+            33,
+            0,
+            0
+          ]
+        ],
+        "images": 250,
+        "paired_f1_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "equalize": {
+        "map50": 0.2269645482301712,
+        "map5095": 0.14585670828819275,
+        "ap_by_class": {
+          "car": 0.3387925624847412,
+          "bus": 0.21110862493515015,
+          "truck": 0.03352566435933113,
+          "motorcycle": 0.0
+        },
+        "class_support": {
+          "car": 2884,
+          "bus": 57,
+          "truck": 142,
+          "motorcycle": 24
+        },
+        "precision": 0.6618460229689493,
+        "recall": 0.5008046346958481,
+        "f1": 0.57017222425797,
+        "enhance_ms": 2.4437587999964308,
+        "infer_ms": 8.887153199986642,
+        "infer_p95_ms": 12.586250000003925,
+        "image_pipeline_fps": 72.4645935820526,
+        "image_pipeline_p95_ms": 18.34139000011418,
+        "confusion": [
+          [
+            1529,
+            0,
+            3,
+            0,
+            1352
+          ],
+          [
+            16,
+            7,
+            8,
+            0,
+            26
+          ],
+          [
+            43,
+            1,
+            6,
+            0,
+            92
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            19
+          ],
+          [
+            686,
+            22,
+            25,
+            0,
+            0
+          ]
+        ],
+        "images": 250,
+        "paired_f1_delta_ci95": [
+          -0.016520992943729294,
+          0.0006690997846234859
+        ]
+      },
+      "clahe": {
+        "map50": 0.22810159623622894,
+        "map5095": 0.14665232598781586,
+        "ap_by_class": {
+          "car": 0.3425801992416382,
+          "bus": 0.21005602180957794,
+          "truck": 0.03397306427359581,
+          "motorcycle": 0.0
+        },
+        "class_support": {
+          "car": 2884,
+          "bus": 57,
+          "truck": 142,
+          "motorcycle": 24
+        },
+        "precision": 0.6559364548494984,
+        "recall": 0.5049887351142581,
+        "f1": 0.5706492089470813,
+        "enhance_ms": 3.932790399994701,
+        "infer_ms": 8.97434399998383,
+        "infer_p95_ms": 13.100880000092726,
+        "image_pipeline_fps": 65.0361446177201,
+        "image_pipeline_p95_ms": 20.60539999934008,
+        "confusion": [
+          [
+            1546,
+            1,
+            3,
+            0,
+            1334
+          ],
+          [
+            14,
+            9,
+            9,
+            0,
+            25
+          ],
+          [
+            45,
+            0,
+            3,
+            0,
+            94
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            19
+          ],
+          [
+            708,
+            17,
+            32,
+            0,
+            0
+          ]
+        ],
+        "images": 250,
+        "paired_f1_delta_ci95": [
+          -0.014767886803320501,
+          0.00033038643935373504
+        ]
+      },
+      "gamma": {
+        "map50": 0.22684168815612793,
+        "map5095": 0.14537614583969116,
+        "ap_by_class": {
+          "car": 0.34595102071762085,
+          "bus": 0.1990833729505539,
+          "truck": 0.036470185965299606,
+          "motorcycle": 0.0
+        },
+        "class_support": {
+          "car": 2884,
+          "bus": 57,
+          "truck": 142,
+          "motorcycle": 24
+        },
+        "precision": 0.6772260273972602,
+        "recall": 0.5091728355326681,
+        "f1": 0.5812970788168289,
+        "enhance_ms": 2.1619383999823185,
+        "infer_ms": 8.836275999983627,
+        "infer_p95_ms": 12.464684999804373,
+        "image_pipeline_fps": 74.25478712440425,
+        "image_pipeline_p95_ms": 17.81378500013488,
+        "confusion": [
+          [
+            1560,
+            1,
+            3,
+            0,
+            1320
+          ],
+          [
+            13,
+            6,
+            11,
+            0,
+            27
+          ],
+          [
+            42,
+            2,
+            7,
+            0,
+            91
+          ],
+          [
+            7,
+            0,
+            0,
+            0,
+            17
+          ],
+          [
+            641,
+            18,
+            25,
+            0,
+            0
+          ]
+        ],
+        "images": 250,
+        "paired_f1_delta_ci95": [
+          -0.0024398645373487904,
+          0.009731473348811746
+        ]
+      }
+    }
+  }
+}

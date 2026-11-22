@@ -1,0 +1,64 @@
+name: traffic-scope
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: traffic
+      POSTGRES_USER: traffic
+      POSTGRES_PASSWORD: ${TRAFFIC_POSTGRES_PASSWORD:-traffic_dev_only}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U traffic -d traffic"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:55432:5432"
+  api:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    image: traffic-scope-backend:local
+    environment: &backend-env
+      TRAFFIC_DATABASE_URL: postgresql+psycopg://traffic:${TRAFFIC_POSTGRES_PASSWORD:-traffic_dev_only}@postgres:5432/traffic
+      TRAFFIC_DEVICE: cpu
+      TRAFFIC_STORAGE: /data
+      TRAFFIC_WEIGHTS_DIR: /weights
+      TRAFFIC_RESEARCH_DIR: /evidence
+    volumes: &backend-volumes
+      - ./runtime/storage:/data
+      - ./weights:/weights:ro
+      - ./research/results:/evidence:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["sh", "-c", "alembic upgrade head && python -m backend.import_experiments && exec uvicorn backend.main:app --host 0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    ports:
+      - "127.0.0.1:8000:8000"
+  worker:
+    image: traffic-scope-backend:local
+    pull_policy: never
+    environment: *backend-env
+    volumes: *backend-volumes
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python", "-m", "backend.worker"]
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5173:80"
+volumes:
+  postgres:

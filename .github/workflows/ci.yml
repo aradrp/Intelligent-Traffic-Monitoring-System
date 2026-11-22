@@ -1,0 +1,52 @@
+name: Test
+on:
+  push:
+  pull_request:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: traffic
+          POSTGRES_PASSWORD: traffic_ci
+          POSTGRES_DB: traffic
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U traffic"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-dev.txt -r requirements-research.txt
+      - run: pip check
+      - run: ruff check backend vision training scripts tests
+      - run: mypy backend vision training scripts
+      - run: pytest
+      - run: alembic upgrade head && alembic check && python -m backend.import_experiments
+        env:
+          TRAFFIC_DATABASE_URL: postgresql+psycopg://traffic:traffic_ci@127.0.0.1:5432/traffic
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

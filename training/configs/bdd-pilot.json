@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "dataset": "BDD100K validation mirror (FiftyOne export)",
+  "source_commit": "c2e7f266756bcd07b87f1a45a35937c8eac20241",
+  "group_by_filename_prefix": true,
+  "sources": {
+    "bdd100k-official-val": {
+      "images": "datasets/downloads/bdd-images",
+      "labels": "datasets/downloads/bdd-frames.json"
+    }
+  },
+  "splits": {
+    "train": {"source": "bdd100k-official-val", "per_lighting": 350},
+    "val": {"source": "bdd100k-official-val", "per_lighting": 100},
+    "test": {"source": "bdd100k-official-val", "per_lighting": 250}
+  }
+}

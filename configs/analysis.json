@@ -1,0 +1,10 @@
+{
+  "tracker": "bytetrack",
+  "enhancement": "raw",
+  "confidence": 0.25,
+  "imgsz": 640,
+  "frame_stride": 1,
+  "batch": 4,
+  "lines": [{"name": "main", "start": [0.1, 0.65], "end": [0.9, 0.65]}],
+  "roi": [0.1, 0.35, 0.9, 0.95]
+}
