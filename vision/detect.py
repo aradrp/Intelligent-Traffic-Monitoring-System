@@ -4,8 +4,8 @@ from typing import Any
 
 import numpy as np
 import torch
-
 from ultralytics import YOLO
+
 from vision.config import CLASSES
 
 VEHICLES = {name: index for index, name in enumerate(CLASSES)}

@@ -9,10 +9,10 @@ from time import perf_counter
 
 import mlflow
 import torch
-
 import ultralytics
-from training.common import sha256, write_json
 from ultralytics import YOLO, settings
+
+from training.common import sha256, write_json
 from vision.detect import resolve_device
 
 

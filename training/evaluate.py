@@ -14,9 +14,9 @@ import cv2
 import numpy as np
 import psutil
 import torch
+import ultralytics
 from torchmetrics.detection import MeanAveragePrecision
 
-import ultralytics
 from training.common import sha256, write_json
 from vision.config import CLASSES
 from vision.detect import Detector
