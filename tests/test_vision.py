@@ -1,6 +1,7 @@
 from fractions import Fraction
 
 import av
+import cv2
 import numpy as np
 import pytest
 from pydantic import ValidationError
@@ -110,3 +111,61 @@ def test_low_resolution_vfr_timestamp_and_empty_detection(tmp_path):
     with av.open(str(out / "annotated.mp4")) as video:
         timestamps = [frame.time for frame in video.decode(video=0)]
     assert timestamps == pytest.approx([0, .04, .155, .24, .36], abs=.003)
+
+
+def test_crossing_survives_low_score_frames_recovered_by_tracker(tmp_path):
+    """ByteTrack keeps a dim vehicle through its second association. Counting must use those boxes."""
+    source = tmp_path / "input.mp4"
+    with av.open(str(source), "w") as container:
+        stream = container.add_stream("libx264", rate=30)
+        stream.width, stream.height, stream.pix_fmt = 320, 320, "yuv420p"
+        for _ in range(90):
+            frame = av.VideoFrame.from_ndarray(np.zeros((320, 320, 3), dtype=np.uint8), format="bgr24")
+            for packet in stream.encode(frame):
+                container.mux(packet)
+        for packet in stream.encode():
+            container.mux(packet)
+
+    class DimVehicle:
+        """A steady vehicle whose score drops below the 0.25 threshold for 40 frames around the line."""
+
+        index = 0
+
+        def predict(self, frames, *_):
+            rows = []
+            for _ in frames:
+                bottom = 100 + 1.5 * self.index
+                score = .15 if 20 <= self.index < 60 else .8
+                # A detection that never becomes confident must not create a vehicle.
+                rows.append(np.array([[140, bottom - 60, 190, bottom, score, 0],
+                                      [10, 10, 40, 40, .2, 0]], dtype=np.float32))
+                self.index += 1
+            return rows
+
+    config = AnalysisConfig(imgsz=320, lines=[CountingLine(start=(0, .5), end=(1, .5))])
+    summary = process_video(source, tmp_path / "out", config, "", detector=DimVehicle())
+    assert summary["tracked"] == 1
+    assert summary["counted"] == 1
+
+
+def test_motion_compensation_keeps_identities_while_the_camera_pans():
+    noise = np.random.default_rng(0).integers(0, 255, (24, 60), dtype=np.uint8)
+    scene = cv2.cvtColor(cv2.resize(noise, (1200, 480), interpolation=cv2.INTER_CUBIC), cv2.COLOR_GRAY2BGR)
+
+    def surviving(config):
+        engine, frames = Tracker(config, 30), []
+        for index in range(24):
+            shift = 30 * max(0, index - 8)
+            boxes = [[x - shift, y, x - shift + 24, y + 24, .9, 0] for x, y in ((520, 100), (560, 220), (600, 340))]
+            tracks = engine.update(np.array(boxes, dtype=np.float32), scene[:, shift:shift + 640].copy())
+            frames.append({track.id for track in tracks})
+        assert len(frames[0]) == 3
+        return frames[0] & frames[-1]
+
+    assert not surviving(AnalysisConfig(tracker="botsort"))
+    assert len(surviving(AnalysisConfig(tracker="botsort", motion_compensation=True))) == 3
+
+
+def test_motion_compensation_requires_botsort():
+    with pytest.raises(ValidationError, match="BoT-SORT"):
+        AnalysisConfig(tracker="bytetrack", motion_compensation=True)

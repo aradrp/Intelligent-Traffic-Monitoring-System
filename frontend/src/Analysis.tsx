@@ -6,6 +6,7 @@ import { Empty, JobsTable, Notice, Panel, count, label, methods, shortId } from 
 export const defaults: Config = {
   model: 'yolo11n', tracker: 'bytetrack', enhancement: 'raw', confidence: .25,
   imgsz: 640, batch: 1, frame_stride: 1, interval_seconds: 10, gamma: .6, clip_limit: 2,
+  motion_compensation: false,
   lines: [{ name: 'main', start: [.1, .65], end: [.9, .65] }], roi: [.1, .35, .9, .95],
 }
 
@@ -136,7 +137,10 @@ export default function Analysis({ jobs, active, open, refresh }: {
             </option>) : <option value="yolo11n">YOLO11n</option>}
           </select></Field>
           <div className="field-grid">
-            <Field title="Tracker"><select value={config.tracker} onChange={e => update('tracker', e.target.value as Config['tracker'])}>
+            <Field title="Tracker"><select value={config.tracker} onChange={e => {
+              const tracker = e.target.value as Config['tracker']
+              setConfig(prev => ({ ...prev, tracker, motion_compensation: tracker === 'botsort' && prev.motion_compensation }))
+            }}>
               <option value="bytetrack">ByteTrack</option><option value="botsort">BoT-SORT</option>
             </select></Field>
             <Field title="Enhancement"><select value={config.enhancement}
@@ -150,6 +154,9 @@ export default function Analysis({ jobs, active, open, refresh }: {
             {config.enhancement === 'gamma' && numberField('gamma', 'Gamma', .1, 5, .1)}
             {config.enhancement === 'clahe' && numberField('clip_limit', 'CLAHE clip limit', .1, 10, .1)}
           </div>
+          {config.tracker === 'botsort' && <label className="check"><input type="checkbox" checked={config.motion_compensation}
+            onChange={e => update('motion_compensation', e.target.checked)} />
+            <span>Moving camera<small>Keeps vehicle IDs stable when the camera pans or shakes. Slower.</small></span></label>}
           <details><summary>Line, region and processing options</summary>
             <div className="field-grid">
               {numberField('frame_stride', 'Frame stride', 1, 10)}
