@@ -59,6 +59,26 @@ describe('traffic workspace', () => {
     expect(JSON.parse(String(call?.[1]?.body)).config.tracker).toBe('botsort')
   })
 
+  it('offers motion compensation only with BoT-SORT and clears it for ByteTrack', async () => {
+    vi.mocked(upload).mockResolvedValue({ id: 'source' })
+    render(<Analysis jobs={[]} open={vi.fn()} refresh={async () => undefined} />)
+    await userEvent.upload(screen.getByLabelText('Source video', { selector: 'input' }),
+      new File(['test'], 'video.mp4', { type: 'video/mp4' }))
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    await userEvent.selectOptions(screen.getByLabelText('Tracker'), 'botsort')
+    await userEvent.click(screen.getByRole('checkbox', { name: /Moving camera/ }))
+    const submitted = async () => {
+      vi.mocked(request).mockClear()
+      await userEvent.click(screen.getByRole('button', { name: 'Start analysis' }))
+      await waitFor(() => expect(vi.mocked(request).mock.calls.some(([path]) => path === '/jobs')).toBe(true))
+      const call = vi.mocked(request).mock.calls.find(([path]) => path === '/jobs')
+      return JSON.parse(String(call?.[1]?.body)).config.motion_compensation
+    }
+    expect(await submitted()).toBe(true)
+    await userEvent.selectOptions(screen.getByLabelText('Tracker'), 'bytetrack')
+    expect(await submitted()).toBe(false)
+  })
+
   it('loads completed results and links to downloads', async () => {
     render(<Analysis jobs={[]} active={{ ...job, state: 'completed', progress: 1 }}
       open={vi.fn()} refresh={async () => undefined} />)

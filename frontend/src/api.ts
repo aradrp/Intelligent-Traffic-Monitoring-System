@@ -14,6 +14,7 @@ export interface Config {
   interval_seconds: number
   gamma: number
   clip_limit: number
+  motion_compensation: boolean
   lines: { name: string; start: Point; end: Point }[]
   roi: [number, number, number, number]
 }

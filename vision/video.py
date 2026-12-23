@@ -77,6 +77,7 @@ def process_video(source: Path, output: Path, config: AnalysisConfig, weights: s
     processed = 0
     last_s = 0.0
     trails: dict = defaultdict(lambda: deque(maxlen=25))
+    confirmed: set[int] = set()
     with av.open(str(source)) as reader:
         if not reader.streams.video:
             raise ValueError("Input contains no video stream")
@@ -121,7 +122,10 @@ def process_video(source: Path, output: Path, config: AnalysisConfig, weights: s
                         raise ValueError("Input changes resolution during the video")
                     step = perf_counter()
                     tracks = tracker.update(rows, image)
-                    tracks = [track for track in tracks if track.score >= config.confidence]
+                    # A vehicle needs one confident box. Later low-score boxes recovered by the tracker
+                    # still belong to it and must reach the counter, or its crossing is lost.
+                    confirmed.update(track.id for track in tracks if track.score >= config.confidence)
+                    tracks = [track for track in tracks if track.id in confirmed]
                     analytics.observe(tracks, timestamp, int(np.sum(rows[:, 4] >= config.confidence)))
                     track_file.write(json.dumps({"frame": index, "timestamp": timestamp,
                                                  "tracks": [asdict(t) for t in tracks]}) + "\n")

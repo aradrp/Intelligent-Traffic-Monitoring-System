@@ -26,7 +26,7 @@ class Tracker:
             match_thresh=config.match_thresh,
             track_buffer=config.track_buffer,
             fuse_score=True,
-            gmc_method="none",
+            gmc_method="sparseOptFlow" if config.motion_compensation else "none",
             with_reid=False,
             proximity_thresh=0.5,
             appearance_thresh=0.8,

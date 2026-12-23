@@ -87,6 +87,9 @@ tbody tr:hover { background: #f7faf7; }
 .distribution { height: 190px; }
 select, input[type="number"] { width: 100%; background: #fcfdfc; border: 1px solid #d3dfd6; border-radius: 7px; color: var(--ink); min-height: 37px; padding: 6px 9px; font-size: 13px; }
 .field { display: grid; gap: 5px; min-width: 0; font-size: 13px; font-weight: 650; }
+.check { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; font-weight: 650; }
+.check input { width: auto; margin-top: 3px; }
+.check small { display: block; font-weight: 400; }
 .field-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .analysis-form { display: grid; gap: 12px; }
 .analysis-form > .button { justify-self: start; margin-top: 2px; }

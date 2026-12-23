@@ -33,6 +33,7 @@ class AnalysisConfig(BaseModel):
     new_track_thresh: float = Field(default=0.25, gt=0, le=1)
     match_thresh: float = Field(default=0.8, gt=0, le=1)
     track_buffer: int = Field(default=30, ge=1, le=300)
+    motion_compensation: bool = False
     anchor: Literal["bottom", "center"] = "bottom"
     hysteresis_px: float = Field(default=5, ge=0, le=100)
     max_gap_seconds: float = Field(default=1, gt=0, le=10)
@@ -51,4 +52,6 @@ class AnalysisConfig(BaseModel):
             raise ValueError("Counting line names must be unique")
         if self.track_low_thresh >= self.track_high_thresh:
             raise ValueError("Track high threshold must exceed its low threshold")
+        if self.motion_compensation and self.tracker != "botsort":
+            raise ValueError("Motion compensation requires the BoT-SORT tracker")
         return self
